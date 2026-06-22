@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PostureGuard — Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-brand">
+      <div class="header-logo">🧍</div>
+      <div>
+        <div class="header-title">PostureGuard</div>
+        <div class="header-sub">Deteksi postur duduk real-time</div>
+      </div>
+    </div>
+    <div class="header-status">
+      <div class="status-dot" id="statusDot"></div>
+      <span id="statusText">Kamera belum aktif</span>
+    </div>
+    <div class="header-user">
+      <div class="user-avatar" id="userAvatar">?</div>
+      <div class="user-info">
+        <div class="user-name" id="userName">—</div>
+        <div class="user-meta" id="userMeta">0 sesi</div>
+      </div>
+      <button class="btn btn-sm" onclick="handleLogout()">Keluar</button>
+    </div>
+  </header>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <button class="nav-item active" data-page="dashboard"
+      onclick="navigateTo('dashboard')">
+      <span class="nav-icon">📊</span>
+      <span class="nav-label">Dashboard</span>
+    </button>
+    <button class="nav-item" data-page="history"
+      onclick="navigateTo('history')">
+      <span class="nav-icon">📋</span>
+      <span class="nav-label">History</span>
+    </button>
+    <button class="nav-item" data-page="settings"
+      onclick="navigateTo('settings')">
+      <span class="nav-icon">⚙️</span>
+      <span class="nav-label">Settings</span>
+    </button>
+    <button class="nav-item" data-page="about"
+      onclick="navigateTo('about')">
+      <span class="nav-icon">ℹ️</span>
+      <span class="nav-label">About</span>
+    </button>
+  </nav>
+
+  <!-- DASHBOARD PAGE -->
+  <div class="page active" id="page-dashboard">
+    <div class="dashboard-layout">
+
+      <section class="camera-panel">
+        <div class="camera-header">
+          <span class="camera-label">📷 Kamera Live</span>
+          <span id="fpsDisplay" class="fps-badge">— FPS</span>
+        </div>
+        <div class="camera-wrap" id="cameraWrap">
+          <video id="videoEl" autoplay muted playsinline></video>
+          <canvas id="canvasEl"></canvas>
+          <div class="camera-placeholder" id="placeholder">
+            <div class="spinner" id="loadingSpinner" style="display:none;"></div>
+            <div class="placeholder-icon" id="placeholderIcon">📷</div>
+            <p id="placeholderText">
+              Klik <strong>Mulai Deteksi</strong> untuk mengaktifkan kamera
+              dan mulai memantau postur duduk kamu secara real-time.
+            </p>
+          </div>
+          <div class="posture-badge" id="postureBadge"></div>
+          <div class="session-timer" id="sessionTimer">00:00:00</div>
+        </div>
+        <div class="camera-footer">
+          <button class="btn primary" id="btnStart">▶ Mulai Deteksi</button>
+          <button class="btn danger" id="btnStop" disabled>■ Stop</button>
+          <span id="currentPostureLabel" class="current-posture-label">—</span>
+        </div>
+      </section>
+
+      <aside class="stats-panel">
+        <div class="side-section">
+          <div class="section-title">Skor Postur Sesi Ini</div>
+          <div class="gauge-wrap">
+            <div class="gauge-pct" id="gaugePercent">—%</div>
+            <div class="gauge-bar">
+              <div class="gauge-fill" id="gaugeFill"></div>
+            </div>
+            <div class="gauge-labels">
+              <span>Poor</span><span>Normal</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-section">
+          <div class="section-title">Statistik Sesi</div>
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-label">✅ Postur Normal</div>
+              <div class="stat-value good" id="statGood">0</div>
+              <div class="stat-sub" id="statGoodPct">—</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">⚠️ Poor Posture</div>
+              <div class="stat-value bad" id="statBad">0</div>
+              <div class="stat-sub" id="statBadPct">—</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">⏱ Durasi Sesi</div>
+              <div class="stat-value accent" id="statDuration">00:00</div>
+              <div class="stat-sub">menit : detik</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">🔔 Alert</div>
+              <div class="stat-value" id="statAlerts">0</div>
+              <div class="stat-sub">peringatan terkirim</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-section">
+          <div class="section-title">Distribusi Postur</div>
+          <div class="pie-wrap">
+            <canvas id="pieChart"></canvas>
+            <div class="pie-legend">
+              <div class="pie-legend-item">
+                <div class="pie-swatch" style="background:#3fb950;"></div>
+                <div>
+                  <div class="pie-legend-label">Postur Normal</div>
+                  <div class="pie-legend-val" id="legendGoodVal">0 deteksi</div>
+                </div>
+              </div>
+              <div class="pie-legend-item">
+                <div class="pie-swatch" style="background:#f85149;"></div>
+                <div>
+                  <div class="pie-legend-label">Poor Posture</div>
+                  <div class="pie-legend-val" id="legendBadVal">0 deteksi</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-section">
+          <div class="section-title">Timeline (2 menit terakhir)</div>
+          <div class="timeline-wrap">
+            <canvas id="timelineChart"></canvas>
+          </div>
+        </div>
+
+        <div class="side-section">
+          <div class="section-title">Log Perubahan Postur</div>
+          <div class="history-list" id="historyList">
+            <div class="empty-state">
+              Belum ada data. Mulai deteksi terlebih dahulu.
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- HISTORY PAGE -->
+  <div class="page" id="page-history">
+    <div class="page-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Riwayat Sesi</h1>
+          <p class="page-desc">Semua sesi postur yang telah kamu selesaikan.</p>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn" id="btnExport" onclick="exportData()">
+            ⬇ Export CSV
+          </button>
+          <button class="btn danger" onclick="clearAllSessions()">
+            🗑 Hapus Semua
+          </button>
+        </div>
+      </div>
+
+      <div class="history-summary-grid">
+        <div class="stat-card">
+          <div class="stat-label">📅 Total Sesi</div>
+          <div class="stat-value accent" id="histTotalSessions">0</div>
+          <div class="stat-sub">sesi tercatat</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">⏱ Total Waktu</div>
+          <div class="stat-value accent" id="histTotalTime">0m</div>
+          <div class="stat-sub">total durasi</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">🏆 Skor Terbaik</div>
+          <div class="stat-value good" id="histBestScore">—%</div>
+          <div class="stat-sub">postur terbaik</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">📈 Rata-rata Skor</div>
+          <div class="stat-value" id="histAvgScore">—%</div>
+          <div class="stat-sub">rata-rata semua sesi</div>
+        </div>
+      </div>
+
+      <div class="history-chart-card">
+        <div class="section-title">Tren Skor Postur</div>
+        <div style="position:relative;height:200px;">
+          <canvas id="trendChart"></canvas>
+        </div>
+      </div>
+
+      <div class="history-table-card">
+        <div class="section-title">Daftar Sesi</div>
+        <table class="session-table" id="sessionTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Tanggal & Waktu</th>
+              <th>Durasi</th>
+              <th>Normal</th>
+              <th>Poor</th>
+              <th>Skor</th>
+              <th>Alert</th>
+            </tr>
+          </thead>
+          <tbody id="sessionTableBody">
+            <tr>
+              <td colspan="7" class="empty-state">
+                Belum ada sesi tersimpan.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS PAGE -->
+  <div class="page" id="page-settings">
+    <div class="page-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Pengaturan</h1>
+          <p class="page-desc">Sesuaikan preferensi notifikasi suara.</p>
+        </div>
+      </div>
+      <div class="settings-card">
+        <div class="settings-card-title">🔔 Suara Alert</div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-label">Aktifkan Suara Alert</div>
+            <div class="setting-desc">
+              Bunyikan suara saat peringatan poor posture muncul
+            </div>
+          </div>
+          <div class="setting-control">
+            <label class="toggle">
+              <input type="checkbox" id="setSoundEnabled" checked
+                onchange="saveSoundSettings()" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-label">Volume Alert</div>
+            <div class="setting-desc">Atur keras/pelan suara notifikasi</div>
+          </div>
+          <div class="setting-control">
+            <input type="range" id="setVolume"
+              min="0" max="100" step="5" value="60"
+              oninput="onVolumeInput(this.value)"
+              onchange="saveSoundSettings()" />
+            <span class="range-val" id="setVolumeVal">60%</span>
+          </div>
+        </div>
+        <div class="setting-row" style="border-bottom:none;">
+          <div class="setting-info">
+            <div class="setting-label">Test Suara</div>
+            <div class="setting-desc">
+              Coba bunyikan alert dengan pengaturan saat ini
+            </div>
+          </div>
+          <div class="setting-control">
+            <button class="btn" onclick="testSound()">▶ Test Suara</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT PAGE -->
+  <div class="page" id="page-about">
+    <div class="page-content page-content--narrow">
+      <div class="about-hero">
+        <div class="about-logo">🧍</div>
+        <h1 class="about-title">PostureGuard</h1>
+        <p class="about-version">Versi 1.0.0</p>
+        <p class="about-tagline">
+          Pantau dan perbaiki postur dudukmu saat bekerja dengan laptop,
+          secara real-time menggunakan AI langsung di browser kamu.
+        </p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="about-card-icon">🤖</div>
+          <div class="about-card-title">MediaPipe Pose</div>
+          <div class="about-card-desc">
+            Menggunakan model pose estimation dari Google MediaPipe untuk
+            mendeteksi titik tubuh secara real-time langsung di browser,
+            tanpa kirim data ke server.
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🔒</div>
+          <div class="about-card-title">100% Privasi</div>
+          <div class="about-card-desc">
+            Semua pemrosesan terjadi di perangkatmu. Video kamera tidak
+            pernah dikirim ke mana pun. Data sesi tersimpan aman di database.
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">📊</div>
+          <div class="about-card-title">Statistik Lengkap</div>
+          <div class="about-card-desc">
+            Lacak skor postur per sesi, lihat tren jangka panjang, dan
+            export data ke CSV untuk analisis lebih lanjut.
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🔔</div>
+          <div class="about-card-title">Alert Cerdas</div>
+          <div class="about-card-desc">
+            Alert muncul hanya setelah postur buruk berlangsung beberapa
+            detik, dengan cooldown agar tidak mengganggu pekerjaanmu.
+          </div>
+        </div>
+      </div>
+      <div class="about-detect">
+        <div class="section-title">Cara Kerja Deteksi</div>
+        <div class="detect-list">
+          <div class="detect-item">
+            <span class="detect-icon">📐</span>
+            <div>
+              <div class="detect-name">Analisis 5 Titik Tubuh</div>
+              <div class="detect-desc">
+                Hidung, kedua telinga, dan kedua bahu dipantau setiap
+                frame untuk menentukan postur.
+              </div>
+            </div>
+          </div>
+          <div class="detect-item">
+            <span class="detect-icon">✅</span>
+            <div>
+              <div class="detect-name">Normal Posture</div>
+              <div class="detect-desc">
+                Bahu sejajar, kepala tegak tidak maju atau miring,
+                punggung tidak membungkuk.
+              </div>
+            </div>
+          </div>
+          <div class="detect-item">
+            <span class="detect-icon">⚠️</span>
+            <div>
+              <div class="detect-name">Poor Posture</div>
+              <div class="detect-desc">
+                Terdeteksi saat bahu miring, kepala terlalu maju,
+                kepala miring, atau membungkuk.
+              </div>
+            </div>
+          </div>
+          <div class="detect-item">
+            <span class="detect-icon">🔔</span>
+            <div>
+              <div class="detect-name">Sistem Alert</div>
+              <div class="detect-desc">
+                Peringatan muncul setelah 5 detik berturut-turut
+                dalam postur buruk, dengan jeda 30 detik antar alert.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- ══════════════════════════════════
+           FOOTER IDENTITAS
+           ══════════════════════════════════ -->
+      <footer class="about-author">
+        <div class="about-author-divider"></div>
+
+        <div class="about-author-content">
+          <div class="about-author-avatar">ZI</div>
+
+          <div class="about-author-info">
+            <div class="about-author-name">Zulaikha Indria Desfiany</div>
+            <div class="about-author-meta">
+              <span>NPM 51423509</span>
+              <span class="about-author-dot">•</span>
+              <span>Informatika</span>
+              <span class="about-author-dot">•</span>
+              <span>Universitas Gunadarma</span>
+            </div>
+            <a href="mailto:zulaikhaindria01@gmail.com" class="about-author-email">
+              ✉️ zulaikhaindria01@gmail.com
+            </a>
+          </div>
+        </div>
+
+        <p class="about-author-note">
+          Dibuat sebagai bagian dari proyek pengembangan aplikasi
+          deteksi postur duduk real-time.
+        </p>
+      </footer>
+      
+    </div>
+  </div>
+
+  <!-- Alert Container -->
+  <div class="alert-container" id="alertContainer"></div>
+
+  <!-- Scripts — urutan penting! -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+
+  <script src="js/navigation.js"></script>
+  <script src="js/alert.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/stats.js"></script>
+  <script src="js/analysis.js"></script>
+  <script src="js/pose.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

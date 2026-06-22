@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PostureGuard — Deteksi Postur Duduk Real-Time</title>
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════
+       NAVBAR
+       ══════════════════════════════════ -->
+  <nav class="land-nav">
+    <div class="land-nav-brand">
+      <div class="land-nav-logo">🧍</div>
+      <span class="land-nav-title">PostureGuard</span>
+    </div>
+    <div class="land-nav-actions">
+      <a href="auth.html" class="land-btn-ghost">Masuk</a>
+      <a href="auth.html?tab=register" class="land-btn-primary">Daftar Gratis</a>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════
+       HERO SECTION
+       ══════════════════════════════════ -->
+  <section class="land-hero">
+
+    <!-- Badge -->
+    <div class="land-hero-badge">
+      <span class="land-badge-dot"></span>
+      Powered by MediaPipe AI
+    </div>
+
+    <!-- Judul -->
+    <h1 class="land-hero-title">
+      Pantau Postur Dudukmu<br />
+      <span class="land-hero-title-accent">Secara Real-Time</span>
+    </h1>
+
+    <!-- Subtitle -->
+    <p class="land-hero-sub">
+      PostureGuard mendeteksi postur dudukmu saat bekerja dengan laptop
+      menggunakan kamera dan AI, langsung di browser tanpa perlu
+      install apapun.
+    </p>
+
+    <!-- CTA buttons -->
+    <div class="land-hero-actions">
+      <a href="auth.html?tab=register" class="land-btn-primary land-btn-lg">
+        Mulai Gratis →
+      </a>
+      <a href="#how-it-works" class="land-btn-ghost land-btn-lg">
+        Lihat Cara Kerja
+      </a>
+    </div>
+
+    <!-- Stats row -->
+    <div class="land-hero-stats">
+      <div class="land-stat">
+        <div class="land-stat-value">Real-Time</div>
+        <div class="land-stat-label">Deteksi Postur</div>
+      </div>
+      <div class="land-stat-divider"></div>
+      <div class="land-stat">
+        <div class="land-stat-value">100%</div>
+        <div class="land-stat-label">Privasi Terjaga</div>
+      </div>
+      <div class="land-stat-divider"></div>
+      <div class="land-stat">
+        <div class="land-stat-value">2 Kondisi</div>
+        <div class="land-stat-label">Normal & Poor</div>
+      </div>
+      <div class="land-stat-divider"></div>
+      <div class="land-stat">
+        <div class="land-stat-value">Gratis</div>
+        <div class="land-stat-label">Tanpa Biaya</div>
+      </div>
+    </div>
+
+    <!-- Hero visual -->
+    <div class="land-hero-visual">
+      <div class="land-mockup">
+        <div class="land-mockup-bar">
+          <span class="land-mockup-dot" style="background:#f85149;"></span>
+          <span class="land-mockup-dot" style="background:#d29922;"></span>
+          <span class="land-mockup-dot" style="background:#3fb950;"></span>
+          <span class="land-mockup-url">localhost:3000</span>
+        </div>
+        <div class="land-mockup-body">
+          <div class="land-mockup-cam">
+            <div class="land-mockup-cam-inner">
+              <div class="land-pose-dot" style="top:20%;left:50%;"></div>
+              <div class="land-pose-dot" style="top:35%;left:38%;"></div>
+              <div class="land-pose-dot" style="top:35%;left:62%;"></div>
+              <div class="land-pose-line land-pose-line-h"
+                style="top:35%;left:38%;width:24%;"></div>
+              <div class="land-pose-line land-pose-line-v"
+                style="top:20%;left:50%;height:15%;"></div>
+              <div class="land-badge-overlay good">✓ Normal Posture</div>
+            </div>
+          </div>
+          <div class="land-mockup-stats">
+            <div class="land-mockup-stat-row">
+              <span class="land-mockup-stat-label">Postur Normal</span>
+              <span class="land-mockup-stat-val good">72%</span>
+            </div>
+            <div class="land-mockup-bar-mini">
+              <div class="land-mockup-bar-fill" style="width:72%;"></div>
+            </div>
+            <div class="land-mockup-stat-row" style="margin-top:10px;">
+              <span class="land-mockup-stat-label">Poor Posture</span>
+              <span class="land-mockup-stat-val bad">28%</span>
+            </div>
+            <div class="land-mockup-bar-mini bad">
+              <div class="land-mockup-bar-fill bad" style="width:28%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════
+       FITUR SECTION
+       ══════════════════════════════════ -->
+  <section class="land-section" id="features">
+    <div class="land-section-inner">
+
+      <div class="land-section-header">
+        <div class="land-section-badge">Fitur</div>
+        <h2 class="land-section-title">Semua yang Kamu Butuhkan</h2>
+        <p class="land-section-sub">
+          Dirancang sederhana namun lengkap untuk membantu kamu
+          menjaga postur duduk setiap hari.
+        </p>
+      </div>
+
+      <div class="land-features-grid">
+
+        <div class="land-feature-card">
+          <div class="land-feature-icon">🤖</div>
+          <h3 class="land-feature-title">AI Real-Time</h3>
+          <p class="land-feature-desc">
+            Menggunakan MediaPipe Pose dari Google untuk mendeteksi
+            postur tubuh dari kamera secara real-time, langsung
+            di browser tanpa server.
+          </p>
+        </div>
+
+        <div class="land-feature-card">
+          <div class="land-feature-icon">🔔</div>
+          <h3 class="land-feature-title">Alert Cerdas</h3>
+          <p class="land-feature-desc">
+            Notifikasi otomatis muncul saat kamu dalam postur buruk
+            lebih dari 5 detik, dengan cooldown agar tidak mengganggu
+            fokus kerjamu.
+          </p>
+        </div>
+
+        <div class="land-feature-card">
+          <div class="land-feature-icon">📊</div>
+          <h3 class="land-feature-title">Statistik Lengkap</h3>
+          <p class="land-feature-desc">
+            Lihat skor postur per sesi, tren dari waktu ke waktu,
+            dan export riwayat ke CSV untuk analisis lebih lanjut.
+          </p>
+        </div>
+
+        <div class="land-feature-card">
+          <div class="land-feature-icon">🔒</div>
+          <h3 class="land-feature-title">Privasi Terjaga</h3>
+          <p class="land-feature-desc">
+            Video kamera tidak pernah dikirim ke server. Semua
+            pemrosesan AI terjadi langsung di perangkatmu sendiri.
+          </p>
+        </div>
+
+        <div class="land-feature-card">
+          <div class="land-feature-icon">👤</div>
+          <h3 class="land-feature-title">Multi Profil</h3>
+          <p class="land-feature-desc">
+            Setiap pengguna punya akun sendiri. Data postur tersimpan
+            terpisah dan aman di database, bisa diakses kapan saja.
+          </p>
+        </div>
+
+        <div class="land-feature-card">
+          <div class="land-feature-icon">⬇️</div>
+          <h3 class="land-feature-title">Export Data</h3>
+          <p class="land-feature-desc">
+            Download riwayat sesi dalam format CSV lengkap dengan
+            tanggal, durasi, skor, dan jumlah alert per sesi.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       HOW IT WORKS SECTION
+       ══════════════════════════════════ -->
+  <section class="land-section land-section-alt" id="how-it-works">
+    <div class="land-section-inner">
+
+      <div class="land-section-header">
+        <div class="land-section-badge">Cara Kerja</div>
+        <h2 class="land-section-title">Mudah Digunakan</h2>
+        <p class="land-section-sub">
+          Mulai memantau postur dudukmu dalam 3 langkah mudah.
+        </p>
+      </div>
+
+      <div class="land-steps">
+
+        <div class="land-step">
+          <div class="land-step-number">1</div>
+          <div class="land-step-content">
+            <h3 class="land-step-title">Daftar & Login</h3>
+            <p class="land-step-desc">
+              Buat akun dengan username dan password. Data posturmu
+              akan tersimpan di database dan bisa diakses kapan saja.
+            </p>
+          </div>
+        </div>
+
+        <div class="land-step-arrow">→</div>
+
+        <div class="land-step">
+          <div class="land-step-number">2</div>
+          <div class="land-step-content">
+            <h3 class="land-step-title">Aktifkan Kamera</h3>
+            <p class="land-step-desc">
+              Klik Mulai Deteksi, izinkan akses kamera, dan duduk
+              di depan kamera. MediaPipe AI langsung bekerja
+              mendeteksi posturmu setiap frame.
+            </p>
+          </div>
+        </div>
+
+        <div class="land-step-arrow">→</div>
+
+        <div class="land-step">
+          <div class="land-step-number">3</div>
+          <div class="land-step-content">
+            <h3 class="land-step-title">Pantau & Perbaiki</h3>
+            <p class="land-step-desc">
+              Terima alert saat postur buruk, lihat statistik sesi,
+              dan pantau perkembangan posturmu dari waktu ke waktu
+              di halaman History.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Deteksi yang dilakukan -->
+      <div class="land-detection-box">
+        <div class="land-detection-title">
+          Yang Dideteksi PostureGuard
+        </div>
+        <div class="land-detection-grid">
+          <div class="land-detection-item">
+            <span>↔️</span> Bahu tidak sejajar
+          </div>
+          <div class="land-detection-item">
+            <span>⬅️</span> Kepala terlalu maju
+          </div>
+          <div class="land-detection-item">
+            <span>↩️</span> Kepala miring
+          </div>
+          <div class="land-detection-item">
+            <span>🪑</span> Membungkuk
+          </div>
+        </div>
+        <p class="land-detection-note">
+          Jika salah satu terdeteksi → <strong>Poor Posture</strong>.
+          Semua oke → <strong>Normal Posture</strong>.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       CTA SECTION
+       ══════════════════════════════════ -->
+  <section class="land-cta">
+    <div class="land-cta-inner">
+      <h2 class="land-cta-title">
+        Mulai Jaga Postur Dudukmu Sekarang
+      </h2>
+      <p class="land-cta-sub">
+        Gratis, tanpa install, langsung jalan di browser.
+        Daftar dan mulai sesi pertamamu hari ini.
+      </p>
+      <a href="auth.html?tab=register" class="land-btn-primary land-btn-lg">
+        Daftar Sekarang — Gratis →
+      </a>
+      <p class="land-cta-note">
+        Sudah punya akun?
+        <a href="auth.html" class="land-cta-link">Masuk di sini</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       FOOTER
+       ══════════════════════════════════ -->
+  <footer class="land-footer">
+
+    <div class="land-footer-top">
+      <div class="land-footer-brand">
+        <span class="land-nav-logo">🧍</span>
+        <span>PostureGuard</span>
+      </div>
+      <p class="land-footer-note">
+        © 2026 PostureGuard. Dibuat dengan ❤️ untuk kesehatan postur duduk.
+      </p>
+    </div>
+
+    <div class="land-footer-divider"></div>
+
+    <div class="land-footer-author">
+      <div class="land-footer-avatar">ZI</div>
+      <div class="land-footer-author-info">
+        <div class="land-footer-author-name">
+          Zulaikha Indria Desfiany
+        </div>
+        <div class="land-footer-author-meta">
+          Informatika • Universitas Gunadarma
+        </div>
+      </div>
+      <a href="mailto:zulaikhaindria01@gmail.com" class="land-footer-email">
+        ✉️ zulaikhaindria01@gmail.com
+      </a>
+    </div>
+
+  </footer>
+
+</body>
+</html>
