@@ -26,18 +26,18 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // CORS — izinkan frontend mengakses API
-const allowedOrigins = process.env.NODE_ENV === 'production'
-  ? [process.env.FRONTEND_URL]   // URL Render nanti
-  : ['http://localhost:3000'];
-
 app.use(cors({
   origin: function (origin, callback) {
-    // Izinkan request tanpa origin (misal dari Postman/curl)
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error('Tidak diizinkan oleh CORS'));
-    }
+    // Izinkan same-origin (tidak ada origin header)
+    if (!origin) return callback(null, true);
+
+    // Izinkan semua subdomain onrender.com
+    if (origin.endsWith('.onrender.com')) return callback(null, true);
+
+    // Izinkan localhost untuk development
+    if (origin.startsWith('http://localhost')) return callback(null, true);
+
+    callback(new Error('Tidak diizinkan oleh CORS'));
   },
   credentials:    true,
   methods:        ['GET', 'POST', 'DELETE'],

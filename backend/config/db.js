@@ -37,8 +37,10 @@ async function testConnection() {
     console.log('✅ MySQL terhubung:', process.env.DB_NAME);
     connection.release();
   } catch (err) {
-    console.error('❌ Gagal koneksi MySQL:', err.message);
-    process.exit(1);
+    // ✅ Ganti process.exit dengan warning saja
+    // Server tetap jalan, error akan muncul saat ada request
+    console.error('⚠️  Peringatan koneksi MySQL:', err.message);
+    console.error('    Server tetap jalan, cek env variables di Render.');
   }
 }
 
